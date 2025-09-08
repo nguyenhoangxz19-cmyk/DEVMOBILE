@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DEVMOBILE 🚀</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #220000);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      width: 800px;
+      height: 450px;
+      border: 2px solid red;
+      border-radius: 12px;
+      background: rgba(15,0,0,0.7);
+      box-shadow: 0 0 20px #aa0000;
+      animation: moveBorder 6s linear infinite;
+    }
+    @keyframes moveBorder {
+      0% {
+        box-shadow: 0 0 20px #aa0000;
+      }
+      50% {
+        box-shadow: 0 0 40px #ff0000;
+      }
+      100% {
+        box-shadow: 0 0 20px #aa0000;
+      }
+    }
+    .sidebar {
+      width: 180px;
+      border-right: 2px solid red;
+      display: flex;
+      flex-direction: column;
+      padding: 15px 10px;
+      background-color: #111;
+      user-select: none;
+      overflow-y: auto;
+    }
+    .menu-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      text-align: center;
+      border: 2px solid red;
+      border-radius: 10px;
+      padding: 8px 10px;
+      user-select: none;
+    }
+    .tab {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 2px solid red;
+      border-radius: 20px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      font-size: 14px;
+    }
+    .tab.active, .tab:hover {
+      background-color: rgba(255, 0, 0, 0.3);
+    }
+    .btn-external {
+      margin-top: auto;
+      margin-bottom: 10px;
+      padding: 10px 15px;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+      user-select: none;
+    }
+    .discord-btn {
+      background: #5865F2;
+    }
+    .discord-btn:hover {
+      background: #4752C4;
+    }
+    .zalo-btn {
+      background: #0088cc;
+    }
+    .zalo-btn:hover {
+      background: #006699;
+    }
+    .main {
+      flex: 1;
+      padding: 25px 30px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      user-select: none;
+      border-left: 2px solid red;
+    }
+    .content {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .content.active {
+      display: flex;
+    }
+    .content h2 {
+      margin: 0 0 15px 0;
+      color: red;
+      user-select: none;
+      font-weight: 700;
+    }
+    .feature {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toggle-btn {
+      background-color: black;
+      border: 2px solid red;
+      border-radius: 20px;
+      padding: 6px 24px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      font-weight: 600;
+    }
+    .toggle-btn.active {
+      background-color: red;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 6px red; }
+      50% { transform: scale(1.05); box-shadow: 0 0 14px red; }
+      100% { transform: scale(1); box-shadow: 0 0 6px red; }
+    }
+    .slider-container {
+      width: 100%;
+    }
+    .slider-container label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .slider-container input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+    .slider-value {
+      text-align: right;
+      margin-top: 5px;
+      color: #ccc;
+      font-weight: 500;
+    }
+    /* Password container */
+    .password-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 0, 0, 0.8);
+      border: 2px solid red;
+      border-radius: 12px;
+      padding: 25px 35px;
+      text-align: center;
+      width: 320px;
+      user-select: none;
+    }
+    .password-container input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid red;
+      background: black;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+    .password-container button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      background-color: red;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .password-container button:hover {
+      background-color: darkred;
+    }
+    .progress-bar-container {
+      width: 100%;
+      background-color: #333;
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+      display: none;
+      user-select: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background-color: red;
+      animation: progressAnim 3s forwards;
+    }
+    @keyframes progressAnim {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="password-container" id="passwordContainer">
+    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" autocomplete="off" />
+    <button onclick="checkPassword()">Xác nhận</button>
+    <div class="progress-bar-container" id="progressBarContainer">
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="app" id="app" style="display:none;">
+    <div class="sidebar">
+      <div class="menu-title">DEVMOBILE 🚀</div>
+      <div class="tab active" onclick="showTab('gaming')">GAMING</div>
+      <div class="tab" onclick="showTab('booster')">BOOSTER</div>
+      <div class="tab" onclick="showTab('optimize')">OPTIMIZE</div>
+      <div class="tab" onclick="showTab('network')">NETWORK</div>
+      <div class="tab" onclick="showTab('dpi')">DPI</div>
+      <button class="btn-external discord-btn" onclick="window.open('https://discord.gg/6wnHqMYt', '_blank')">Discord</button>
+      <button class="btn-external zalo-btn" onclick="copyZalo()">Zalo: 0373107740</button>
+    </div>
+
+    <div class="main">
+      <!-- GAMING -->
+      <div id="gaming" class="content active">
+        <h2>GAMING</h2>
+        <div class="feature">Nhẹ Tâm <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">Bám Đầu <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">Aim Bot <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+      </div>
+      <!-- BOOSTER -->
+      <div id="booster" class="content">
+        <h2>BOOSTER</h2>
+        <div class="feature">CPU <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">FPS <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">SENSI <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+      </div>
+      <!-- OPTIMIZE -->
+      <div id="optimize" class="content">
+        <h2>OPTIMIZE</h2>
+        <div class="feature">Tâm Ảo <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">No Recoil <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">Auto Heal <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+      </div>
+      <!-- NETWORK -->
+      <div id="network" class="content">
+        <h2>NETWORK</h2>
+        <div class="feature">WIFI <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">PING <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+        <div class="feature">TPS <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+      </div>
+      <!-- DPI -->
+      <div id="dpi" class="content">
+        <h2>DPI</h2>
+        <div class="slider-container">
+          <label for="dpiRange">DPI: <span id="dpiValue">60</span></label>
+          <input type="range" id="dpiRange" min="0" max="120" value="60" oninput="updateDPI(this.value)" />
+        </div>
+        <div class="feature">Trợ năng <button class="toggle-btn" onclick="toggle(this)">OFF</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+      document.querySelector(`.tab[onclick="showTab('${tabId}')"]`).classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function toggle(button) {
+      button.classList.toggle('active');
+      button.innerText = button.classList.contains('active') ? 'ON' : 'OFF';
+    }
+
+    function updateDPI(value) {
+      document.getElementById('dpiValue').innerText = value;
+    }
+
+    function copyZalo() {
+      const zaloNumber = '0373107740';
+      navigator.clipboard.writeText(zaloNumber).then(() => {
+        alert('Đã sao chép số Zalo: ' + zaloNumber);
+      }, () => {
+        alert('Không thể sao chép số Zalo.');
+      });
+    }
+
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value;
+      const container = document.getElementById('passwordContainer');
+      const app = document.getElementById('app');
+      const progressBarContainer = document.getElementById('progressBarContainer');
+
+      if (input === 'devmobile') {
+        // Show progress bar
+        progressBarContainer.style.display = 'block';
+
+        // Animate progress bar and then show app
+        const progressBar = progressBarContainer.querySelector('.progress-bar');
+        progressBar.style.width = '0';
+
+        setTimeout(() => {
+          progressBar.style.width = '100%';
+        }, 50);
+
+        setTimeout(() => {
+          container.style.display = 'none';
+          app.style.display = 'flex';
+        }, 3200);
+      } else {
+        alert('Mật khẩu không đúng!');
+      }
+    }
+  </script>
+</body>
+</html>
